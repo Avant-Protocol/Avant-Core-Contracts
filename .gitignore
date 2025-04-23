@@ -1,0 +1,6 @@
+.env
+
+broadcast/
+deployment/
+forge-cache/
+out/

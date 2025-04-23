@@ -1,0 +1,37 @@
+{
+  "name": "avant",
+  "version": "0.0.1",
+  "private": true,
+  "main": "exports/exports.js",
+  "types": "exports/exports.d.ts",
+  "files": [
+    "artifacts",
+    "contracts",
+    "deploy",
+    "deployments",
+    "scripts",
+    "exports",
+    "typechain"
+  ],
+  "scripts": {
+    "install:foundry:deps": "forge install",
+    "postinstall": "pnpm run install:foundry:deps",
+    "build": "forge build",
+    "clean": "rm -rf .turbo node_modules artifacts cache exports out forge-cache",
+    "size-contracts": "forge build --sizes",
+    "test": "forge test -vvv",
+    "test:coverage": "forge coverage"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "cross-env": "7.0.0",
+    "dotenv": "16.0.3",
+    "eslint": "8.29.0",
+    "prettier": "2.8.1",
+    "prettier-plugin-solidity": "1.1.0",
+    "ts-generator": "0.1.1",
+    "ts-node": "10.9.1",
+    "typechain": "8.1.1",
+    "typescript": "4.9.4"
+  }
+}

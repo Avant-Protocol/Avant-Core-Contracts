@@ -1,0 +1,7 @@
+# Fuji Testnet
+
+export RPC_URL=https://api.avax-test.network/ext/bc/C/rpc
+export PRIVATE_KEY=
+export CHAIN_ID=43113
+
+forge script script/FullDeployment.sol --slow --broadcast --chain-id $CHAIN_ID --etherscan-api-key "verifyContract" --verify --build-info --build-info-path deployment --rpc-url $RPC_URL
