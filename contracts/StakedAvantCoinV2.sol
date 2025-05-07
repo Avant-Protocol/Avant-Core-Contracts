@@ -36,7 +36,7 @@ contract StakedAvantCoinV2 is IStakedAvantCoinCooldown, StakedAvantCoin {
   /// @param _owner The address of the admin role.
   constructor(IERC20 _asset, address initialRewarder, address _owner) StakedAvantCoin(_asset, initialRewarder, _owner) {
     silo = new AvantCoinSilo(address(this), address(_asset));
-    cooldownDuration = MAX_COOLDOWN_DURATION;
+    cooldownDuration = 7 days;
   }
 
   /* ------------- EXTERNAL ------------- */

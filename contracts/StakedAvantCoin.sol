@@ -26,7 +26,7 @@ contract StakedAvantCoin is SingleAdminAccessControl, ReentrancyGuard, ERC20Perm
   /// @notice The vesting period of lastDistributionAmount over which it increasingly becomes available to stakers
   uint256 private constant VESTING_PERIOD = 8 hours;
   /// @notice Minimum non-zero shares amount to prevent donation attack
-  uint256 private constant MIN_SHARES = 1 ether;
+  uint256 private constant MIN_SHARES = 0.00001 ether;
 
   /* ------------- STATE VARIABLES ------------- */
 
