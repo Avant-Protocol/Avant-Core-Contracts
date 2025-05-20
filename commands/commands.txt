@@ -6,8 +6,22 @@ export RPC_URL=https://api.avax.network/ext/bc/C/rpc
 # export RPC_URL=https://api.avax-test.network/ext/bc/C/rpc
 # export CHAIN_ID=43113
 
+
+
 forge script script/FullDeployment.sol            --slow --broadcast --chain-id $CHAIN_ID --etherscan-api-key "verifyContract" --verify --build-info --build-info-path deployment --rpc-url $RPC_URL
 
 forge script script/StakedAvantCoinDeployment.sol --slow --broadcast --chain-id $CHAIN_ID --etherscan-api-key "verifyContract" --verify --build-info --build-info-path deployment --rpc-url $RPC_URL
 
 forge script script/AvantMintingV2Deployment.sol  --slow --broadcast --chain-id $CHAIN_ID --etherscan-api-key "verifyContract" --verify --build-info --build-info-path deployment --rpc-url $RPC_URL
+
+
+
+export SNOWSCAN_API_KEY=
+
+forge verify-contract 0xfd2c2A98009d0cBed715882036e43d26C4289053 AvantCoin         --etherscan-api-key $SNOWSCAN_API_KEY --verifier-url "https://api.snowscan.xyz/api" --chain-id 43114 --watch --optimizer-runs 20000 --compiler-version "v0.8.20+commit.a1b79de6" --constructor-args "000000000000000000000000a5ab0683d4f4ad107766a9fc4ddd49b5a960e661"
+
+forge verify-contract 0x58C32c34fd4Ae48A7D45EC4b3C940b41D676cC04 AvantMintingV2    --etherscan-api-key $SNOWSCAN_API_KEY --verifier-url "https://api.snowscan.xyz/api" --chain-id 43114 --watch --optimizer-runs 20000 --compiler-version "v0.8.20+commit.a1b79de6" --constructor-args "0x000000000000000000000000fd2c2a98009d0cbed715882036e43d26c428905300000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000100000000000000000000000000a5ab0683d4f4ad107766a9fc4ddd49b5a960e6610000000000000000000000000000000000000000000000008ac7230489e800000000000000000000000000000000000000000000000000008ac7230489e800000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000152b9d0fdc40c096757f570a51e494bd4b943e50000000000000000000000000000000000000000000000000000000000000000100000000000000000000000087e1dd7cc15c81af70bbed82ebe89ecdd68d53f2"
+
+forge verify-contract 0x8764D4009B213e41C0Bb295FE143beA5ff91867B AvantCoinSilo     --etherscan-api-key $SNOWSCAN_API_KEY --verifier-url "https://api.snowscan.xyz/api" --chain-id 43114 --watch --optimizer-runs 20000 --compiler-version "v0.8.20+commit.a1b79de6" --constructor-args "0x000000000000000000000000649342c6bff544d82df1b2ba3c93e0c22cdeba84000000000000000000000000fd2c2a98009d0cbed715882036e43d26c4289053"
+
+forge verify-contract 0x649342c6bff544d82DF1B2bA3C93e0C22cDeBa84 StakedAvantCoinV2 --etherscan-api-key $SNOWSCAN_API_KEY --verifier-url "https://api.snowscan.xyz/api" --chain-id 43114 --watch --optimizer-runs 20000 --compiler-version "v0.8.20+commit.a1b79de6" --constructor-args "0x000000000000000000000000fd2c2a98009d0cbed715882036e43d26c4289053000000000000000000000000ccd5df8b17dd97bf1e8ceaeb36c1294d03715aa3000000000000000000000000a5ab0683d4f4ad107766a9fc4ddd49b5a960e661"
