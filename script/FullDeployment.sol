@@ -11,25 +11,23 @@ import "../contracts/AvantMintingV2.sol";
 import "../contracts/StakedAvantCoinV2.sol";
 import "../contracts/interfaces/IAvantCoin.sol";
 import "../contracts/interfaces/IAvantMinting.sol";
-import "../contracts/mock/MockToken.sol";
 
 contract FullDeployment is Script, DeploymentUtils {
 
   struct Contracts {
-    // MockToken mockToken;
     AvantCoin avantcoin;
     StakedAvantCoinV2 stakedAvantcoin;
     AvantMintingV2 avantMinting;
   }
 
-  uint256 public constant MAX_AVBTC_MINT_PER_BLOCK = 10 ether;
-  uint256 public constant MAX_AVBTC_REDEEM_PER_BLOCK = 10 ether;
+  uint256 public constant MAX_AVASSET_MINT_PER_BLOCK = 250 ether;
+  uint256 public constant MAX_AVASSET_REDEEM_PER_BLOCK = 250 ether;
 
-  address public constant CUSTODIAN   = 0x87e1dD7cc15c81af70BBED82ebE89Ecdd68d53F2; // avBTC - Mint Deposit Vault
-  address public constant MINTER      = 0x7A8B07Ea80E613efa89e6473b54bA5a2778C5da8; // Avant Auto Minter
-  address public constant COLLATERAL  = 0x152b9d0FdC40C096757F570A51E494bd4b943E50; // BTC.b
-  address public constant REDEEMER    = 0xD5456b9AB991768601bEdF1159C51009D43C698D; // Avant Bot Vault
-  address public constant REWARDER    = 0xCcD5DF8b17DD97Bf1e8CeAEB36C1294D03715Aa3; // Reward Distributor Vault
+  address public constant COLLATERAL  = 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2; // wETH on Ethereum
+  address public constant CUSTODIAN   = 0xd0f02713D9905D4F08512F3305Eee1CAC47D6ac9; // avETH - Mint Deposit Vault
+  address public constant MINTER      = 0xAF6fd55A83B0F85b4f330E2B25512C2b669786D2; // Bot
+  address public constant REDEEMER    = 0xAF6fd55A83B0F85b4f330E2B25512C2b669786D2; // Bot
+  address public constant REWARDER    = 0xDB87E930065bC4c9cC4273672A64bF8E2761F1d8; // Reward Distributor
 
   function run() public virtual {
     uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
@@ -62,10 +60,6 @@ contract FullDeployment is Script, DeploymentUtils {
 
     IAvantCoin iAvantcoin = IAvantCoin(address(contracts.avantcoin));
 
-    // console.log("Deploying MockToken...");
-    // contracts.mockToken = new MockToken("mock BTC.b", "mock BTC.b", 18, deployerAddress);
-    // console.log("Deployed MockToken to %s", address(contracts.mockToken));
-
     address[] memory assets = new address[](1);
     assets[0] = COLLATERAL;
 
@@ -78,8 +72,8 @@ contract FullDeployment is Script, DeploymentUtils {
       assets,
       custodians,
       deployerAddress,
-      MAX_AVBTC_MINT_PER_BLOCK,
-      MAX_AVBTC_REDEEM_PER_BLOCK
+      MAX_AVASSET_MINT_PER_BLOCK,
+      MAX_AVASSET_REDEEM_PER_BLOCK
     );
     console.log("Deployed AvantMintingV2 to %s", address(contracts.avantMinting));
 
