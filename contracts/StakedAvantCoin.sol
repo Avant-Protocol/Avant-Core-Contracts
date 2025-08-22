@@ -60,9 +60,9 @@ contract StakedAvantCoin is SingleAdminAccessControl, ReentrancyGuard, ERC20Perm
    *
    */
   constructor(IERC20 _asset, address _initialRewarder, address _owner)
-    ERC20("Staked avBTC", "savBTC")
+    ERC20("Staked avETH", "savETH")
     ERC4626(_asset)
-    ERC20Permit("savBTC")
+    ERC20Permit("savETH")
   {
     if (_owner == address(0) || _initialRewarder == address(0) || address(_asset) == address(0)) {
       revert InvalidZeroAddress();
