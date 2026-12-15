@@ -18,7 +18,7 @@ contract AvantCoin is
 
     constructor(
         address admin
-    ) ERC20("avETH", "avETH") ERC20Permit("avETH") Ownable(admin) {
+    ) ERC20("avPRIME", "avPRIME") ERC20Permit("avPRIME") Ownable(admin) {
         /// @dev zero address will be checked on the Ownable constructor
         // if (admin == address(0)) revert ZeroAddressException();
         /// @dev Ownable constructor will assign initial ownership
